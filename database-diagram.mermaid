@@ -1,0 +1,117 @@
+erDiagram
+
+    %% ========== MODULE 1: USER MANAGEMENT & MULTI-TENANCY ==========
+    schools {
+        uuid id PK
+        varchar name
+        varchar region
+        timestamptz created_at
+    }
+
+    users {
+        uuid id PK
+        uuid school_id FK
+        varchar full_name
+        varchar phone_number UK
+        text password_hash
+        varchar role
+        varchar subscription_status
+        timestamptz created_at
+    }
+
+    parent_student {
+        uuid parent_id FK
+        uuid student_id FK
+    }
+
+    %% ========== MODULE 2: CONTENT & QUIZ ENGINE ==========
+    subjects {
+        serial id PK
+        varchar name
+        int grade
+    }
+
+    topics {
+        uuid id PK
+        int subject_id FK
+        varchar title
+        text real_life_context
+    }
+
+    quizzes {
+        uuid id PK
+        uuid topic_id FK
+        varchar difficulty
+        jsonb questions
+    }
+
+    %% ========== MODULE 3: ANALYTICS & PROGRESS ==========
+    quiz_attempts {
+        uuid id PK
+        uuid user_id FK
+        uuid quiz_id FK
+        int score
+        int wrong_answers_count
+        timestamptz started_at
+        timestamptz completed_at
+    }
+
+    ai_student_profiles {
+        uuid user_id PK FK
+        text strengths
+        text weaknesses
+        varchar predicted_career_interest
+        timestamptz updated_at
+    }
+
+    %% ========== MODULE 4: AI CHAT HISTORY ==========
+    ai_chat_sessions {
+        uuid id PK
+        uuid user_id FK
+        uuid topic_id FK
+        timestamptz created_at
+    }
+
+    ai_chat_messages {
+        bigserial id PK
+        uuid session_id FK
+        varchar sender
+        text message_text
+        int tokens_used
+        timestamptz created_at
+    }
+
+    %% ========== MODULE 5: BILLING & SUBSCRIPTIONS ==========
+    subscriptions {
+        uuid id PK
+        uuid user_id FK
+        varchar plan_type
+        timestamptz start_date
+        timestamptz end_date
+        varchar status
+    }
+
+    payment_transactions {
+        uuid id PK
+        uuid user_id FK
+        varchar provider
+        varchar external_transaction_id
+        numeric amount
+        varchar status
+        timestamptz created_at
+    }
+
+    %% ========== RELATIONSHIPS ==========
+    schools ||--o{ users : school_id
+    users ||--o{ parent_student : ""
+    users ||--o{ parent_student : ""
+    subjects ||--o{ topics : ""
+    topics ||--o{ quizzes : ""
+    users ||--o{ quiz_attempts : ""
+    quizzes ||--o{ quiz_attempts : ""
+    users ||--o{ ai_student_profiles : ""
+    users ||--o{ ai_chat_sessions : ""
+    topics ||--o{ ai_chat_sessions : ""
+    ai_chat_sessions ||--o{ ai_chat_messages : ""
+    users ||--o{ subscriptions : ""
+    users ||--o{ payment_transactions : ""

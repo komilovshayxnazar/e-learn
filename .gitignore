@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+.Python
+env/
+venv/
+.venv/
+virtualenv/
+
+# Environment files
+.env
+backend/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+coverage/
+
+# Alembic
+# alembic/versions/  # Uncomment to ignore migration files
+
+# Infrastructure / Kubernetes
+*.kubeconfig
+infrastructure/**/.terraform/
+infrastructure/**/*.tfstate*
+infrastructure/**/*.tfvars
+
+# Diagrams
+*.png
+*.svg
+!diagram.png
+!diagram.svg
+!diagram1.svg
